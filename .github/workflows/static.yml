@@ -1,0 +1,1823 @@
+<!DOCTYPE html>
+<html lang="pt-PT" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NU-GROOVE VINYL — Loja de Vinis Nu-Metal & Metal Alternativo</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Bebas Neue (Display) & Inter (UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0b0b0e',
+            card: '#141419',
+            cardHover: '#1c1c24',
+            vinylRed: '#e63946',
+            vinylGold: '#f4a261',
+          },
+          fontFamily: {
+            display: ['"Bebas Neue"', 'Impact', 'sans-serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Estilo base e scrollbar personalizada */
+    body {
+      background-color: #0b0b0e;
+      color: #f4f4f5;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b0b0e;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #272730;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #e63946;
+    }
+
+    /* Textura subtil de grão no fundo */
+    .bg-grain {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+
+    /* Animação do disco de vinil realista */
+    @keyframes spinVinyl {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .vinyl-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-right: 12%;
+    }
+
+    .vinyl-sleeve {
+      position: relative;
+      z-index: 20;
+      width: 88%;
+      aspect-ratio: 1 / 1;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 18px 35px -10px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.08);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+      background-color: #111116;
+    }
+
+    /* Brilho subtil de capa de vinil */
+    .vinyl-sleeve::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0) 40%, rgba(0,0,0,0.28) 100%);
+      pointer-events: none;
+      z-index: 25;
+    }
+
+    .vinyl-disc-wrapper {
+      position: absolute;
+      right: 14%;
+      top: 50%;
+      width: 82%;
+      aspect-ratio: 1 / 1;
+      transform: translateY(-50%) translateX(0);
+      z-index: 10;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .vinyl-disc {
+      width: 100%;
+      height: 100%;
+      border-radius: 9999px;
+      box-shadow:
+        inset 0 0 14px rgba(255, 255, 255, 0.14),
+        0 12px 28px rgba(0, 0, 0, 0.85);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* Sulcos e reflexo especular realista sobre qualquer cor de vinil */
+    .vinyl-disc::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background:
+        repeating-radial-gradient(
+          circle at center,
+          rgba(0, 0, 0, 0.28) 0px,
+          rgba(0, 0, 0, 0.28) 1.5px,
+          rgba(255, 255, 255, 0.06) 2.5px,
+          rgba(0, 0, 0, 0.12) 4px
+        ),
+        conic-gradient(
+          from 45deg,
+          transparent 0deg,
+          rgba(255, 255, 255, 0.22) 20deg,
+          transparent 55deg,
+          transparent 180deg,
+          rgba(255, 255, 255, 0.18) 200deg,
+          transparent 235deg
+        );
+      pointer-events: none;
+    }
+
+    .vinyl-label {
+      width: 34%;
+      height: 34%;
+      border-radius: 9999px;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.4), 0 0 0 2px rgba(0, 0, 0, 0.5);
+    }
+
+    .vinyl-spindle {
+      width: 18%;
+      height: 18%;
+      border-radius: 9999px;
+      background-color: #0b0b0e;
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.35);
+    }
+
+    /* Estado Hover do Cartão */
+    .album-card:hover .vinyl-disc-wrapper {
+      transform: translateY(-50%) translateX(30%);
+    }
+
+    .album-card:hover .vinyl-disc {
+      animation: spinVinyl 4.5s linear infinite;
+    }
+
+    .album-card:hover .vinyl-sleeve {
+      transform: translateX(-6px);
+      box-shadow: 0 22px 42px -12px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(244, 162, 97, 0.4);
+    }
+
+    /* Transições do Drawer */
+    .drawer-panel {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  </style>
+</head>
+<body class="bg-obsidian bg-grain text-zinc-100 min-h-screen flex flex-col selection:bg-vinylRed selection:text-white">
+
+  <!-- Barra de Aviso Superior -->
+  <div class="bg-gradient-to-r from-vinylRed via-vinylGold to-vinylRed text-obsidian text-xs sm:text-sm font-bold py-2 px-4 text-center tracking-wide">
+    PORTES GRÁTIS CTT EXPRESSO A PARTIR DE 50,00 € • USA O CÓDIGO <span class="bg-obsidian text-vinylGold px-2 py-0.5 rounded font-extrabold mx-1">VINIL10</span> PARA 10% DE DESCONTO
+  </div>
+
+  <!-- Cabeçalho Principal -->
+  <header class="sticky top-0 z-40 bg-obsidian/90 backdrop-blur-md border-b border-zinc-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <!-- Logótipo -->
+      <a href="#" onclick="resetFilters(); return false;" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-vinylRed to-vinylGold p-0.5 shadow-lg shadow-vinylRed/25 group-hover:rotate-45 transition-transform duration-500">
+          <div class="w-full h-full rounded-full bg-obsidian flex items-center justify-center">
+            <div class="w-3.5 h-3.5 rounded-full bg-vinylRed flex items-center justify-center">
+              <div class="w-1 h-1 rounded-full bg-obsidian"></div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <span class="font-display text-2xl sm:text-3xl tracking-wider text-white leading-none block">NU-GROOVE <span class="text-vinylRed">VINYL</span></span>
+          <span class="text-[10px] uppercase tracking-[0.22em] text-zinc-400 block -mt-0.5">Loja Independente • Portugal</span>
+        </div>
+      </a>
+
+      <!-- Ações da Barra Superior -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Botão para Importar Capas Locais -->
+        <label for="coverImporter" class="cursor-pointer inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-700/80 hover:border-vinylGold/70 text-xs font-medium text-zinc-300 hover:text-white transition-all" title="Seleciona as tuas imagens .jpg para associar automaticamente aos 17 álbuns">
+          <svg class="w-4 h-4 text-vinylGold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+          <span class="hidden md:inline">Importar Capas (.jpg)</span>
+          <span class="md:hidden">Capas</span>
+        </label>
+        <input type="file" id="coverImporter" multiple accept="image/*" class="hidden" />
+
+        <!-- Botão do Carrinho -->
+        <button id="openCartBtn" class="relative inline-flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-lg bg-card hover:bg-cardHover border border-zinc-700/80 hover:border-vinylRed text-sm font-semibold text-white transition-all">
+          <svg class="w-5 h-5 text-vinylGold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+          </svg>
+          <span class="hidden sm:inline">Carrinho</span>
+          <span id="cartBadge" class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 text-xs font-bold rounded-full bg-vinylRed text-white">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Secção Hero -->
+  <section class="relative overflow-hidden border-b border-zinc-800/80">
+    <div class="absolute inset-0 bg-gradient-to-br from-vinylRed/12 via-transparent to-vinylGold/10 pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 relative z-10">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-vinylRed/15 border border-vinylRed/35 text-vinylGold text-xs font-semibold uppercase tracking-widest mb-4">
+          <span class="w-2 h-2 rounded-full bg-vinylRed animate-pulse"></span>
+          Catálogo Expandido • 17 Edições em Vinil (7 Novidades)
+        </div>
+        <h1 class="font-display text-5xl sm:text-7xl tracking-wide text-white leading-[0.95] mb-4">
+          CLÁSSICOS DO <span class="text-transparent bg-clip-text bg-gradient-to-r from-vinylRed to-vinylGold">NU-METAL</span> &amp; METAL EM VINIL.
+        </h1>
+        <p class="text-zinc-400 text-base sm:text-lg leading-relaxed max-w-2xl">
+          De 1993 a 2024: 17 álbuns icónicos de Limp Bizkit, Deftones, Korn, Evanescence, Linkin Park, Slipknot e Sepultura em prensagens 180g e edições coloridas. Passa o rato sobre cada capa para ver o vinil a rodar.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Barra de Filtros e Pesquisa -->
+  <section class="sticky top-20 z-30 bg-obsidian/95 backdrop-blur-md border-b border-zinc-800/80 py-4">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <!-- Pesquisa -->
+        <div class="relative flex-1 max-w-md">
+          <svg class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Pesquisar banda, álbum ou faixa (ex.: Numb, Roots)..."
+            class="w-full pl-10 pr-4 py-2.5 rounded-lg bg-card border border-zinc-800 focus:border-vinylGold focus:outline-none text-sm text-white placeholder-zinc-500 transition-colors"
+          />
+        </div>
+
+        <!-- Filtros de Formato, Novidades e Ordenação -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <!-- Filtro Rápido Só Novidades -->
+          <button id="onlyNewBtn" onclick="toggleOnlyNew()" class="px-3.5 py-2 rounded-lg text-xs font-bold border transition-all bg-card text-vinylGold border-zinc-800 hover:border-vinylRed flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-vinylRed"></span>
+            Só Novidades (7)
+          </button>
+
+          <!-- Filtros de Formato -->
+          <div class="flex items-center bg-card p-1 rounded-lg border border-zinc-800">
+            <button data-format="Todos" class="format-btn px-2.5 sm:px-3 py-1.5 rounded-md text-xs font-semibold transition-all bg-vinylRed text-white">Todos</button>
+            <button data-format="1LP" class="format-btn px-2.5 sm:px-3 py-1.5 rounded-md text-xs font-semibold transition-all text-zinc-400 hover:text-white">1LP</button>
+            <button data-format="2LP" class="format-btn px-2.5 sm:px-3 py-1.5 rounded-md text-xs font-semibold transition-all text-zinc-400 hover:text-white">2LP</button>
+            <button data-format="Colorido" class="format-btn px-2.5 sm:px-3 py-1.5 rounded-md text-xs font-semibold transition-all text-zinc-400 hover:text-white">Edição Colorida</button>
+          </div>
+
+          <!-- Ordenação -->
+          <select id="sortSelect" class="px-3.5 py-2 rounded-lg bg-card border border-zinc-800 focus:border-vinylGold focus:outline-none text-xs sm:text-sm font-medium text-zinc-200 cursor-pointer">
+            <option value="featured">Ordenar: Destaque</option>
+            <option value="price-asc">Preço: Menor para Maior</option>
+            <option value="price-desc">Preço: Maior para Menor</option>
+            <option value="year-asc">Ano: Mais Antigo</option>
+            <option value="year-desc">Ano: Mais Recente</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Filtros de Banda -->
+      <div class="flex items-center justify-between flex-wrap gap-3">
+        <div class="flex flex-wrap items-center gap-2" id="artistFilters">
+          <button data-artist="Todas" class="artist-btn px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all bg-white text-obsidian border-white">Todas (17)</button>
+          <button data-artist="Limp Bizkit" class="artist-btn px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all bg-card text-zinc-300 border-zinc-800 hover:border-vinylGold/60">Limp Bizkit</button>
+          <button data-artist="Deftones" class="artist-btn px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all bg-card text-zinc-300 border-zinc-800 hover:border-vinylGold/60">Deftones</button>
+          <button data-artist="Korn" class="artist-btn px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all bg-card text-zinc-300 border-zinc-800 hover:border-vinylGold/60">Korn</button>
+          <button data-artist="Evanescence" class="artist-btn px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all bg-card text-zinc-300 border-zinc-800 hover:border-vinylGold/60">Evanescence</button>
+          <button data-artist="Linkin Park" class="artist-btn px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all bg-card text-zinc-300 border-zinc-800 hover:border-vinylGold/60">Linkin Park</button>
+          <button data-artist="Slipknot" class="artist-btn px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all bg-card text-zinc-300 border-zinc-800 hover:border-vinylGold/60">Slipknot</button>
+          <button data-artist="Sepultura" class="artist-btn px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all bg-card text-zinc-300 border-zinc-800 hover:border-vinylGold/60">Sepultura</button>
+        </div>
+        <span id="resultsCount" class="text-xs text-zinc-400 font-medium">A mostrar 17 de 17 vinis</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Grelha de Produtos -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div id="catalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-7">
+      <!-- Cartões renderizados via JavaScript -->
+    </div>
+
+    <!-- Estado Vazio -->
+    <div id="emptyState" class="hidden text-center py-20 bg-card/50 rounded-2xl border border-zinc-800/80">
+      <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-zinc-800/80 flex items-center justify-center text-zinc-400">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      </div>
+      <h3 class="font-display text-3xl text-white tracking-wide mb-2">NENHUM VINIL ENCONTRADO</h3>
+      <p class="text-sm text-zinc-400 mb-6">Tenta ajustar a pesquisa ou limpar os filtros de banda, formato e novidades.</p>
+      <button onclick="resetFilters()" class="px-5 py-2.5 rounded-lg bg-vinylRed hover:bg-red-500 text-white font-bold text-sm transition-colors">
+        Repor Filtros
+      </button>
+    </div>
+  </main>
+
+  <!-- Rodapé com Nota de Preços PT -->
+  <footer class="border-t border-zinc-800/80 bg-[#070709] mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-zinc-800/80">
+        <div>
+          <span class="font-display text-2xl tracking-wider text-white">NU-GROOVE <span class="text-vinylRed">VINYL</span></span>
+          <p class="text-xs text-zinc-400 mt-2 leading-relaxed">
+            Loja independente portuguesa dedicada a discos de vinil de Nu-Metal, Groove Metal e Rock Alternativo. Envios protegidos em embalagens reforçadas anti-impacto para todo o país.
+          </p>
+        </div>
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-widest text-zinc-300 mb-3">Envios &amp; Pagamentos PT</h4>
+          <ul class="text-xs text-zinc-400 space-y-1.5">
+            <li>• CTT Expresso (24h–48h): 4,90 € (Grátis ≥ 50,00 €)</li>
+            <li>• MB WAY, Referência Multibanco e Cartão</li>
+            <li>• Código promocional ativo: <span class="text-vinylGold font-semibold">VINIL10</span> (-10%)</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-widest text-zinc-300 mb-3">Nota de Mercado PT</h4>
+          <p class="text-xs text-zinc-500 leading-relaxed">
+            Os valores de referência apresentados (~FNAC / Worten) são estimativas indicativas baseadas nos preços habituais do mercado português de vinil, podendo variar consoante a edição, prensagem e stock.
+          </p>
+        </div>
+      </div>
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-zinc-500">
+        <span>© 2026 NU-GROOVE VINYL — Portugal. Todos os direitos reservados.</span>
+        <span>33⅓ RPM • Prensagens 180g &amp; Edições Limitadas</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL DE DETALHES DO VINIL -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="bg-card border border-zinc-800 rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl relative">
+      <button onclick="closeDetailModal()" class="absolute top-4 right-4 z-30 w-9 h-9 rounded-full bg-zinc-900/90 hover:bg-vinylRed text-zinc-300 hover:text-white flex items-center justify-center transition-colors" aria-label="Fechar detalhes">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+      <div id="detailModalContent" class="p-6 sm:p-8">
+        <!-- Conteúdo injetado via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- CARRINHO LATERAL (DRAWER) -->
+  <div id="cartOverlay" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm">
+    <div id="cartDrawer" class="drawer-panel translate-x-full fixed right-0 top-0 h-full w-full max-w-md bg-[#101015] border-l border-zinc-800 shadow-2xl flex flex-col">
+      <!-- Cabeçalho do Carrinho -->
+      <div class="p-5 border-b border-zinc-800 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <h2 class="font-display text-2xl tracking-wider text-white">O TEU CARRINHO</h2>
+          <span id="drawerCount" class="px-2 py-0.5 text-xs font-bold rounded-full bg-vinylRed/15 text-vinylGold">0 itens</span>
+        </div>
+        <button id="closeCartBtn" class="w-8 h-8 rounded-lg bg-zinc-800/80 hover:bg-zinc-700 text-zinc-300 flex items-center justify-center transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Barra de Progresso de Portes Grátis -->
+      <div class="px-5 py-3.5 bg-zinc-900/80 border-b border-zinc-800/80">
+        <p id="shippingProgressText" class="text-xs text-zinc-300 mb-2 font-medium"></p>
+        <div class="w-full h-2 bg-zinc-800 rounded-full overflow-hidden">
+          <div id="shippingProgressBar" class="h-full bg-gradient-to-r from-vinylRed via-vinylGold to-emerald-400 transition-all duration-500 rounded-full" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Lista de Itens do Carrinho -->
+      <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-4">
+        <!-- Itens injetados via JS -->
+      </div>
+
+      <!-- Rodapé do Carrinho (Cupão + Totais) -->
+      <div id="cartFooter" class="p-5 border-t border-zinc-800 bg-card/80 space-y-4">
+        <!-- Código Promocional -->
+        <div>
+          <div class="flex gap-2">
+            <input
+              type="text"
+              id="promoInput"
+              placeholder="Código promocional (ex.: VINIL10)"
+              class="flex-1 px-3 py-2 rounded-lg bg-obsidian border border-zinc-700 focus:border-vinylGold focus:outline-none text-xs text-white uppercase placeholder:normal-case placeholder-zinc-500"
+            />
+            <button onclick="applyPromoCode()" class="px-4 py-2 rounded-lg bg-zinc-800 hover:bg-vinylGold hover:text-obsidian text-xs font-bold text-zinc-200 transition-colors">
+              Aplicar
+            </button>
+          </div>
+          <p id="promoFeedback" class="text-[11px] mt-1.5 hidden"></p>
+        </div>
+
+        <!-- Resumo Financeiro -->
+        <div class="space-y-1.5 text-sm border-t border-zinc-800 pt-3">
+          <div class="flex justify-between text-zinc-400">
+            <span>Subtotal</span>
+            <span id="cartSubtotal">0,00 €</span>
+          </div>
+          <div id="discountRow" class="hidden justify-between text-emerald-400">
+            <span>Desconto (VINIL10 -10%)</span>
+            <span id="cartDiscount">-0,00 €</span>
+          </div>
+          <div class="flex justify-between text-zinc-400">
+            <span>Portes (CTT Expresso)</span>
+            <span id="cartShipping">4,90 €</span>
+          </div>
+          <div class="flex justify-between text-white font-bold text-base pt-2 border-t border-zinc-800">
+            <span>Total</span>
+            <span id="cartTotal" class="text-vinylGold">0,00 €</span>
+          </div>
+        </div>
+
+        <button id="checkoutBtn" onclick="openCheckoutModal()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-vinylRed to-vinylGold hover:brightness-110 text-white font-bold text-sm tracking-wide shadow-lg shadow-vinylRed/25 transition-all">
+          Finalizar Compra
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE FINALIZAÇÃO DE COMPRA (SIMULAÇÃO PT) -->
+  <div id="checkoutModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="bg-card border border-zinc-800 rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl p-6 sm:p-7 relative">
+      <button onclick="closeCheckoutModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-zinc-800 hover:bg-vinylRed text-zinc-300 hover:text-white flex items-center justify-center transition-colors">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <!-- Formulário de Checkout -->
+      <div id="checkoutFormView">
+        <h2 class="font-display text-3xl tracking-wide text-white mb-1">FINALIZAR ENCOMENDA</h2>
+        <p class="text-xs text-zinc-400 mb-5">Simulação de pagamento seguro para Portugal.</p>
+
+        <form id="checkoutForm" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-medium text-zinc-300 mb-1">Nome Completo</label>
+              <input type="text" required placeholder="Ex.: João Silva" class="w-full px-3 py-2 rounded-lg bg-obsidian border border-zinc-700 focus:border-vinylGold focus:outline-none text-sm text-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-zinc-300 mb-1">Email</label>
+              <input type="email" required placeholder="joao@email.pt" class="w-full px-3 py-2 rounded-lg bg-obsidian border border-zinc-700 focus:border-vinylGold focus:outline-none text-sm text-white" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-medium text-zinc-300 mb-1">Morada de Envio</label>
+              <input type="text" required placeholder="Rua da Música, n.º 12" class="w-full px-3 py-2 rounded-lg bg-obsidian border border-zinc-700 focus:border-vinylGold focus:outline-none text-sm text-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-zinc-300 mb-1">Código Postal</label>
+              <input type="text" required placeholder="8500-000" class="w-full px-3 py-2 rounded-lg bg-obsidian border border-zinc-700 focus:border-vinylGold focus:outline-none text-sm text-white" />
+            </div>
+          </div>
+
+          <!-- Métodos de Pagamento Portugueses -->
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-zinc-300 mb-2">Método de Pagamento</label>
+            <div class="grid grid-cols-3 gap-2.5">
+              <label class="cursor-pointer">
+                <input type="radio" name="paymentMethod" value="MB WAY" checked class="peer hidden" onchange="togglePaymentFields()" />
+                <div class="p-3 rounded-xl bg-obsidian border border-zinc-700 peer-checked:border-vinylGold peer-checked:bg-vinylGold/10 text-center transition-all">
+                  <span class="block text-xs font-bold text-white">MB WAY</span>
+                  <span class="block text-[10px] text-zinc-400 mt-0.5">Imediato</span>
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="paymentMethod" value="Multibanco" class="peer hidden" onchange="togglePaymentFields()" />
+                <div class="p-3 rounded-xl bg-obsidian border border-zinc-700 peer-checked:border-vinylGold peer-checked:bg-vinylGold/10 text-center transition-all">
+                  <span class="block text-xs font-bold text-white">Multibanco</span>
+                  <span class="block text-[10px] text-zinc-400 mt-0.5">Referência</span>
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="paymentMethod" value="Cartão" class="peer hidden" onchange="togglePaymentFields()" />
+                <div class="p-3 rounded-xl bg-obsidian border border-zinc-700 peer-checked:border-vinylGold peer-checked:bg-vinylGold/10 text-center transition-all">
+                  <span class="block text-xs font-bold text-white">Cartão</span>
+                  <span class="block text-[10px] text-zinc-400 mt-0.5">Visa / MC</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Campo condicional MB WAY -->
+          <div id="mbwayField" class="p-3.5 rounded-xl bg-zinc-900/90 border border-zinc-800">
+            <label class="block text-xs font-medium text-zinc-300 mb-1">N.º de Telemóvel MB WAY</label>
+            <input type="tel" placeholder="912 345 678" class="w-full px-3 py-2 rounded-lg bg-obsidian border border-zinc-700 focus:border-vinylGold focus:outline-none text-sm text-white" />
+          </div>
+
+          <!-- Resumo do Total -->
+          <div class="flex items-center justify-between p-4 rounded-xl bg-obsidian border border-zinc-800">
+            <span class="text-sm text-zinc-400">Total a Pagar</span>
+            <span id="checkoutTotalDisplay" class="text-xl font-extrabold text-vinylGold">0,00 €</span>
+          </div>
+
+          <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-vinylRed to-vinylGold hover:brightness-110 text-white font-bold text-sm tracking-wide transition-all">
+            Confirmar Encomenda
+          </button>
+        </form>
+      </div>
+
+      <!-- Ecrã de Confirmação -->
+      <div id="checkoutSuccessView" class="hidden text-center py-4">
+        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center text-emerald-400">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+        <h3 class="font-display text-3xl text-white tracking-wide mb-1">ENCOMENDA CONFIRMADA!</h3>
+        <p id="orderConfirmDetails" class="text-sm text-zinc-400 mb-5"></p>
+        <div id="paymentSimulationBox" class="p-4 rounded-xl bg-obsidian border border-zinc-800 text-left text-xs text-zinc-300 space-y-1.5 mb-6"></div>
+        <button onclick="closeCheckoutModal()" class="w-full py-3 rounded-xl bg-vinylGold hover:bg-amber-400 text-obsidian font-bold text-sm transition-colors">
+          Voltar à Loja
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notificação Toast -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+    <div class="px-5 py-3 rounded-full bg-zinc-900/95 border border-vinylGold/60 text-white text-xs sm:text-sm font-medium shadow-2xl flex items-center gap-2.5">
+      <span class="w-2 h-2 rounded-full bg-vinylRed"></span>
+      <span id="toastMessage"></span>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CATÁLOGO COMPLETO DOS 17 VINIS (10 ORIGINAIS + 7 NOVIDADES)
+    // =========================================================================
+    const vinyls = [
+      {
+        id: 1,
+        artist: 'Limp Bizkit',
+        title: 'Chocolate Starfish and the Hot Dog Flavored Water',
+        year: 2000,
+        formatType: '2LP',
+        formatLabel: '2LP 180g',
+        edition: 'Preto Clássico 180g',
+        isColored: false,
+        isNew: false,
+        price: 36.99,
+        ptRef: '~39,99 €',
+        fileName: 'Limp bizkit.jpg',
+        customImageUrl: null,
+        discBg: '#121216',
+        labelColor: '#f4a261',
+        tracks: ['Hot Dog', 'My Generation', "Rollin' (Air Raid Vehicle)", 'My Way', 'Take a Look Around'],
+        svgKey: 'chocolate-starfish',
+      },
+      {
+        id: 2,
+        artist: 'Limp Bizkit',
+        title: 'Significant Other',
+        year: 1999,
+        formatType: '2LP',
+        formatLabel: '2LP 180g',
+        edition: 'Vermelho Translúcido',
+        isColored: true,
+        isNew: false,
+        price: 34.99,
+        ptRef: '~37,99 €',
+        fileName: 'Limp bizkit (02).jpg',
+        customImageUrl: null,
+        discBg: 'radial-gradient(circle, #b91c1c 0%, #991b1b 70%, #7f1d1d 100%)',
+        labelColor: '#facc15',
+        tracks: ['Just Like This', 'Nookie', 'Break Stuff', 'Re-Arranged', 'N 2 Gether Now'],
+        svgKey: 'significant-other',
+      },
+      {
+        id: 3,
+        artist: 'Limp Bizkit',
+        title: "Three Dollar Bill, Y'all$",
+        year: 1997,
+        formatType: '2LP',
+        formatLabel: '2LP Reedição',
+        edition: 'Preto Clássico',
+        isColored: false,
+        isNew: false,
+        price: 32.99,
+        ptRef: '~35,99 €',
+        fileName: 'Limp bizkit (03).jpg',
+        customImageUrl: null,
+        discBg: '#121216',
+        labelColor: '#e63946',
+        tracks: ['Pollution', 'Counterfeit', 'Stuck', 'Faith', 'Sour'],
+        svgKey: 'three-dollar-bill',
+      },
+      {
+        id: 4,
+        artist: 'Deftones',
+        title: 'Around the Fur',
+        year: 1997,
+        formatType: '1LP',
+        formatLabel: '1LP 180g',
+        edition: 'Preto 180g',
+        isColored: false,
+        isNew: false,
+        price: 27.99,
+        ptRef: '~29,99 €',
+        fileName: 'Deftones.jpg',
+        customImageUrl: null,
+        discBg: '#121216',
+        labelColor: '#14b8a6',
+        tracks: ['My Own Summer (Shove It)', 'Lhabia', 'Mascara', 'Be Quiet and Drive (Far Away)', 'Headup'],
+        svgKey: 'around-the-fur',
+      },
+      {
+        id: 5,
+        artist: 'Deftones',
+        title: 'White Pony',
+        year: 2000,
+        formatType: '2LP',
+        formatLabel: '2LP Gatefold',
+        edition: 'Prateado Edição Especial',
+        isColored: true,
+        isNew: false,
+        price: 34.99,
+        ptRef: '~37,99 €',
+        fileName: 'Deftones (02).jpg',
+        customImageUrl: null,
+        discBg: 'radial-gradient(circle, #e4e4e7 0%, #a1a1aa 65%, #71717a 100%)',
+        labelColor: '#18181b',
+        tracks: ['Feiticeira', 'Digital Bath', 'Elite', 'Knife Prty', 'Change (In the House of Flies)', 'Passenger'],
+        svgKey: 'white-pony',
+      },
+      {
+        id: 6,
+        artist: 'Deftones',
+        title: 'Diamond Eyes',
+        year: 2010,
+        formatType: '1LP',
+        formatLabel: '1LP',
+        edition: 'Branco Opaco',
+        isColored: true,
+        isNew: false,
+        price: 28.99,
+        ptRef: '~31,99 €',
+        fileName: 'Deftones (03).jpg',
+        customImageUrl: null,
+        discBg: 'radial-gradient(circle, #ffffff 0%, #e4e4e7 75%, #d4d4d8 100%)',
+        labelColor: '#18181b',
+        tracks: ['Diamond Eyes', 'Royal', 'CMND/CTRL', "You've Seen the Butcher", 'Beauty School', 'Sextape'],
+        svgKey: 'diamond-eyes',
+      },
+      {
+        id: 7,
+        artist: 'Evanescence',
+        title: 'Fallen',
+        year: 2003,
+        formatType: '1LP',
+        formatLabel: '1LP 20º Aniversário',
+        edition: 'Azul Gelo',
+        isColored: true,
+        isNew: false,
+        price: 29.99,
+        ptRef: '~32,99 €',
+        fileName: 'Evanescense.jpg',
+        customImageUrl: null,
+        discBg: 'radial-gradient(circle, #7dd3fc 0%, #0284c7 70%, #075985 100%)',
+        labelColor: '#0c4a6e',
+        tracks: ['Going Under', 'Bring Me to Life', "Everybody's Fool", 'My Immortal', 'Haunted', 'Tourniquet'],
+        svgKey: 'fallen',
+      },
+      {
+        id: 8,
+        artist: 'Korn',
+        title: 'Korn',
+        year: 1994,
+        formatType: '2LP',
+        formatLabel: '2LP 180g',
+        edition: 'Preto Clássico',
+        isColored: false,
+        isNew: false,
+        price: 33.99,
+        ptRef: '~36,99 €',
+        fileName: 'Korn.jpg',
+        customImageUrl: null,
+        discBg: '#121216',
+        labelColor: '#b45309',
+        tracks: ['Blind', 'Ball Tongue', 'Need To', 'Clown', 'Shoots and Ladders', 'Faget'],
+        svgKey: 'korn-1994',
+      },
+      {
+        id: 9,
+        artist: 'Korn',
+        title: 'Follow the Leader',
+        year: 1998,
+        formatType: '2LP',
+        formatLabel: '2LP Gatefold',
+        edition: 'Dourado Metálico',
+        isColored: true,
+        isNew: false,
+        price: 35.99,
+        ptRef: '~38,99 €',
+        fileName: 'Korn (02).jpg',
+        customImageUrl: null,
+        discBg: 'radial-gradient(circle, #fcd34d 0%, #d97706 65%, #92400e 100%)',
+        labelColor: '#1c1917',
+        tracks: ["It's On!", 'Freak on a Leash', 'Got the Life', 'Dead Bodies Everywhere', 'All in the Family'],
+        svgKey: 'follow-the-leader',
+      },
+      {
+        id: 10,
+        artist: 'Korn',
+        title: 'Issues',
+        year: 1999,
+        formatType: '2LP',
+        formatLabel: '2LP 180g',
+        edition: 'Preto 180g',
+        isColored: false,
+        isNew: false,
+        price: 34.99,
+        ptRef: '~37,99 €',
+        fileName: 'Korn (03).jpg',
+        customImageUrl: null,
+        discBg: '#121216',
+        labelColor: '#d97706',
+        tracks: ['Falling Away from Me', 'Trash', 'Beg for Me', 'Make Me Bad', 'Somebody Someone'],
+        svgKey: 'issues',
+      },
+      // --- 7 NOVIDADES ---
+      {
+        id: 11,
+        artist: 'Slipknot',
+        title: 'Slipknot',
+        year: 1999,
+        formatType: '1LP',
+        formatLabel: '1LP Edição Especial',
+        edition: 'Amarelo Limão Translúcido',
+        isColored: true,
+        isNew: true,
+        price: 29.99,
+        ptRef: '~32,99 €',
+        fileName: 'Slipknot.jpg',
+        customImageUrl: null,
+        discBg: 'radial-gradient(circle, #d9f99d 0%, #84cc16 65%, #4d7c0f 100%)',
+        labelColor: '#e63946',
+        tracks: ['(sic)', 'Eyeless', 'Wait and Bleed', 'Surfacing', 'Spit It Out', 'Liberate'],
+        svgKey: 'slipknot-1999',
+      },
+      {
+        id: 12,
+        artist: 'Linkin Park',
+        title: 'Hybrid Theory',
+        year: 2000,
+        formatType: '1LP',
+        formatLabel: '1LP 180g',
+        edition: 'Preto 180g',
+        isColored: false,
+        isNew: true,
+        price: 26.99,
+        ptRef: '~29,99 €',
+        fileName: 'Linkin park.jpg',
+        customImageUrl: null,
+        discBg: '#121216',
+        labelColor: '#e63946',
+        tracks: ['Papercut', 'One Step Closer', 'Crawling', 'In the End', 'Points of Authority', 'A Place for My Head'],
+        svgKey: 'hybrid-theory',
+      },
+      {
+        id: 13,
+        artist: 'Linkin Park',
+        title: 'Meteora',
+        year: 2003,
+        formatType: '2LP',
+        formatLabel: '2LP Gatefold',
+        edition: 'Preto 180g',
+        isColored: false,
+        isNew: true,
+        price: 34.99,
+        ptRef: '~37,99 €',
+        fileName: 'Linkin park (02).jpg',
+        customImageUrl: null,
+        discBg: '#121216',
+        labelColor: '#a8a29e',
+        tracks: ["Don't Stay", 'Somewhere I Belong', 'Faint', 'Breaking the Habit', 'From the Inside', 'Numb'],
+        svgKey: 'meteora',
+      },
+      {
+        id: 14,
+        artist: 'Linkin Park',
+        title: 'Minutes to Midnight',
+        year: 2007,
+        formatType: '1LP',
+        formatLabel: '1LP',
+        edition: 'Preto Clássico',
+        isColored: false,
+        isNew: true,
+        price: 27.99,
+        ptRef: '~30,99 €',
+        fileName: 'Linkin park (03).jpg',
+        customImageUrl: null,
+        discBg: '#121216',
+        labelColor: '#f4f4f5',
+        tracks: ['Given Up', 'Leave Out All the Rest', 'Bleed It Out', 'Shadow of the Day', "What I've Done", 'No More Sorrow'],
+        svgKey: 'minutes-to-midnight',
+      },
+      {
+        id: 15,
+        artist: 'Linkin Park',
+        title: 'From Zero',
+        year: 2024,
+        formatType: '1LP',
+        formatLabel: '1LP Edição Especial',
+        edition: 'Magenta Translúcido',
+        isColored: true,
+        isNew: true,
+        price: 31.99,
+        ptRef: '~34,99 €',
+        fileName: 'Linkin Park (04).jpg',
+        customImageUrl: null,
+        discBg: 'radial-gradient(circle, #f472b6 0%, #db2777 65%, #831843 100%)',
+        labelColor: '#18181b',
+        tracks: ['The Emptiness Machine', 'Cut the Bridge', 'Heavy Is the Crown', 'Over Each Other', 'Two Faced', 'Good Things Go'],
+        svgKey: 'from-zero',
+      },
+      {
+        id: 16,
+        artist: 'Sepultura',
+        title: 'Chaos A.D.',
+        year: 1993,
+        formatType: '1LP',
+        formatLabel: '1LP 180g Remaster',
+        edition: 'Azul Cinza Fumo',
+        isColored: true,
+        isNew: true,
+        price: 28.99,
+        ptRef: '~31,99 €',
+        fileName: 'Sepultura (02).jpg',
+        customImageUrl: null,
+        discBg: 'radial-gradient(circle, #94a3b8 0%, #475569 65%, #1e293b 100%)',
+        labelColor: '#f4a261',
+        tracks: ['Refuse/Resist', 'Territory', 'Slave New World', 'Amen', 'Kaiowas', 'Propaganda'],
+        svgKey: 'chaos-ad',
+      },
+      {
+        id: 17,
+        artist: 'Sepultura',
+        title: 'Roots',
+        year: 1996,
+        formatType: '2LP',
+        formatLabel: '2LP 180g Gatefold',
+        edition: 'Vermelho Fogo',
+        isColored: true,
+        isNew: true,
+        price: 35.99,
+        ptRef: '~38,99 €',
+        fileName: 'Sepultura.jpg',
+        customImageUrl: null,
+        discBg: 'radial-gradient(circle, #ef4444 0%, #b91c1c 65%, #7f1d1d 100%)',
+        labelColor: '#f4a261',
+        tracks: ['Roots Bloody Roots', 'Attitude', 'Cut-Throat', 'Ratamahatta', 'Breed Apart', 'Straighthate'],
+        svgKey: 'roots',
+      },
+    ];
+
+    // =========================================================================
+    // GERADOR DE CAPAS SVG ARTÍSTICAS ÚNICAS PARA OS 17 ÁLBUNS (FALLBACK)
+    // =========================================================================
+    function getFallbackSVG(key) {
+      const svgs = {
+        'chocolate-starfish': `
+          <svg viewBox="0 0 400 400" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="csBg" cx="50%" cy="45%" r="65%">
+                <stop offset="0%" stop-color="#fde047"/>
+                <stop offset="55%" stop-color="#f97316"/>
+                <stop offset="100%" stop-color="#7f1d1d"/>
+              </radialGradient>
+            </defs>
+            <rect width="400" height="400" fill="url(#csBg)"/>
+            <g stroke="#18181b" stroke-width="5">
+              <polygon points="200,55 232,140 322,145 252,198 276,285 200,235 124,285 148,198 78,145 168,140" fill="#fef08a"/>
+              <circle cx="176" cy="172" r="10" fill="#18181b"/>
+              <circle cx="224" cy="172" r="10" fill="#18181b"/>
+              <path d="M168,205 Q200,230 232,205" fill="none" stroke-width="6" stroke-linecap="round"/>
+            </g>
+            <rect x="0" y="315" width="400" height="85" fill="#111116"/>
+            <text x="200" y="352" text-anchor="middle" fill="#fde047" font-family="Impact, sans-serif" font-size="28" letter-spacing="2">LIMP BIZKIT</text>
+            <text x="200" y="378" text-anchor="middle" fill="#fb923c" font-family="Inter, sans-serif" font-weight="700" font-size="11" letter-spacing="1.5">CHOCOLATE STARFISH &amp; HOT DOG FLAVORED WATER</text>
+          </svg>`,
+        'significant-other': `
+          <svg viewBox="0 0 400 400" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="soBg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#1e3a8a"/>
+                <stop offset="50%" stop-color="#111116"/>
+                <stop offset="100%" stop-color="#dc2626"/>
+              </linearGradient>
+            </defs>
+            <rect width="400" height="400" fill="url(#soBg)"/>
+            <polygon points="0,310 170,220 400,290 400,400 0,400" fill="#09090b"/>
+            <circle cx="290" cy="110" r="85" fill="#facc15" opacity="0.9"/>
+            <path d="M40,260 Q140,80 260,180 T380,120" fill="none" stroke="#ef4444" stroke-width="18" stroke-linecap="round"/>
+            <path d="M25,130 L165,65 L130,195 Z" fill="#2563eb" stroke="#facc15" stroke-width="5"/>
+            <text x="28" y="345" fill="#facc15" font-family="Impact, sans-serif" font-size="38" letter-spacing="2">LIMP BIZKIT</text>
+            <text x="30" y="378" fill="#ffffff" font-family="Inter, sans-serif" font-weight="800" font-size="16" letter-spacing="4">SIGNIFICANT OTHER</text>
+          </svg>`,
+        'three-dollar-bill': `
+          <svg viewBox="0 0 400 400" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="400" fill="#1f0a0e"/>
+            <path d="M0,0 L400,140 L400,260 L0,180 Z" fill="#dc2626" opacity="0.45"/>
+            <line x1="20" y1="30" x2="380" y2="370" stroke="#f87171" stroke-width="3" stroke-dasharray="12 8"/>
+            <line x1="380" y1="30" x2="20" y2="370" stroke="#facc15" stroke-width="3" stroke-dasharray="6 10"/>
+            <text x="200" y="235" text-anchor="middle" fill="#f4f4f5" stroke="#09090b" stroke-width="6" font-family="Impact, sans-serif" font-size="150" transform="rotate(-8 200 200)">$3</text>
+            <text x="24" y="55" fill="#fca5a5" font-family="Impact, sans-serif" font-size="30" letter-spacing="2">LIMP BIZKIT</text>
+            <text x="24" y="372" fill="#ffffff" font-family="Inter, sans-serif" font-weight="800" font-size="15" letter-spacing="3">THREE DOLLAR BILL, Y'ALL$</text>
+          </svg>`,
+        'around-the-fur': `
+          <svg viewBox="0 0 400 400" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="atfBg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#0f766e"/>
+                <stop offset="52%" stop-color="#134e4a"/>
+                <stop offset="100%" stop-color="#92400e"/>
+              </linearGradient>
+            </defs>
+            <rect width="400" height="400" fill="url(#atfBg)"/>
+            <circle cx="240" cy="220" r="140" fill="#d97706" opacity="0.32"/>
+            <rect x="0" y="0" width="400" height="105" fill="#09090b" opacity="0.55"/>
+            <path d="M70,400 C95,295 140,255 200,255 C260,255 305,295 330,400 Z" fill="#1c1917" opacity="0.85"/>
+            <text x="200" y="64" text-anchor="middle" fill="#93c5fd" font-family="Georgia, serif" font-style="italic" font-size="56" letter-spacing="3">deftones</text>
+            <text x="368" y="96" text-anchor="end" fill="#fef3c7" font-family="Georgia, serif" font-style="italic" font-size="18" letter-spacing="1">around the fur</text>
+          </svg>`,
+        'white-pony': `
+          <svg viewBox="0 0 400 400" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="400" fill="#8b9099"/>
+            <!-- Silhueta minimalista do pónei branco -->
+            <path d="M268,96 L282,112 L308,118 L330,112 L322,128 L302,135 L312,162 L298,164 L290,142 L272,144 L264,166 L252,164 L260,136 L248,120 L262,108 Z" fill="#f8fafc"/>
+            <text x="200" y="228" text-anchor="middle" fill="#f8fafc" font-family="Inter, sans-serif" font-weight="300" font-size="54" letter-spacing="-2">deftones</text>
+            <text x="315" y="256" text-anchor="end" fill="#f1f5f9" font-family="Inter, sans-serif" font-style="italic" font-weight="300" font-size="22">white pony</text>
+          </svg>`,
+        'diamond-eyes': `
+          <svg viewBox="0 0 400 400" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="400" fill="#070709"/>
+            <defs>
+              <radialGradient id="owlGlow" cx="50%" cy="46%" r="45%">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"/>
+                <stop offset="100%" stop-color="#070709" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <circle cx="200" cy="185" r="160" fill="url(#owlGlow)"/>
+            <path d="M200,115 C185,115 175,130 175,148 C135,132 82,115 48,142 C82,168 128,186 168,194 L182,250 L200,275 L218,250 L232,194 C272,186 318,168 352,142 C318,115 265,132 225,148 C225,130 215,115 200,115 Z" fill="#f8fafc"/>
+            <circle cx="192" cy="142" r="3" fill="#070709"/>
+            <circle cx="208" cy="142" r="3" fill="#070709"/>
+            <text x="200" y="342" text-anchor="middle" fill="#e4e4e7" font-family="Inter, sans-serif" font-weight="300" font-size="22" letter-spacing="8">DEFTONES</text>
+            <text x="200" y="368" text-anchor="middle" fill="#a1a1aa" font-family="Inter, sans-serif" font-weight="600" font-size="11" letter-spacing="5">DIAMOND EYES</text>
+          </svg>`,
+        'fallen': `
+          <svg viewBox="0 0 400 400" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="fallenBg" cx="50%" cy="55%" r="60%">
+                <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.75"/>
+                <stop offset="48%" stop-color="#0c4a6e"/>
+                <stop offset="100%" stop-color="#020617"/>
+              </radialGradient>
+            </defs>
+            <rect width="400" height="400" fill="url(#fallenBg)"/>
+            <ellipse cx="200" cy="235" rx="92" ry="125" fill="#e0f2fe" opacity="0.22"/>
+            <path d="M135,215 Q165,198 188,215 Q165,226 135,215 Z" fill="#020617"/>
+            <path d="M212,215 Q235,198 265,215 Q235,226 212,215 Z" fill="#020617"/>
+            <circle cx="163" cy="213" r="6" fill="#38bdf8"/>
+            <circle cx="237" cy="213" r="6" fill="#38bdf8"/>
+            <text x="200" y="64" text-anchor="middle" fill="#e2e8f0" font-family="Georgia, serif" font-size="34" letter-spacing="4">EVANESCENCE</text>
+            <line x1="70" y1="78" x2="330" y2="78" stroke="#94a3b8" stroke-width="1"/>
+            <text x="200" y="104" text-anchor="middle" fill="#bae6fd" font-family="Georgia, serif" font-size="18" letter-spacing="8">FALLEN</text>
+          </svg>`,
+        'korn-1994': `
+          <svg viewBox="0 0 400 400" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="k94Bg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#29170b"/>
+                <stop offset="35%" stop-color="#b45309"/>
+                <stop offset="100%" stop-color="#fed7aa"/>
+              </linearGradient>
+            </defs>
+            <rect width="400" height="400" fill="url(#k94Bg)"/>
+            <polygon points="95,210 145,195 395,380 315,400 120,260" fill="#1c110a" opacity="0.92"/>
+            <circle cx="105" cy="205" r="22" fill="#1c110a" opacity="0.92"/>
+            <text x="42" y="128" fill="#1c110a" font-family="Impact, sans-serif" font-size="68" letter-spacing="3" transform="rotate(-14 42 128)">KoЯn</text>
+            <text x="368" y="376" text-anchor="end" fill="#451a03" font-family="Inter, sans-serif" font-weight="800" font-size="13" letter-spacing="4">1994 • DEBUT</text>
+          </svg>`,
+        'follow-the-leader': `
+          <svg viewBox="0 0 400 400" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="ftlBg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#3b0764"/>
+                <stop offset="50%" stop-color="#be123c"/>
+                <stop offset="100%" stop-color="#f97316"/>
+              </linearGradient>
+            </defs>
+            <rect width="400" height="400" fill="url(#ftlBg)"/>
+            <polygon points="0,190 250,110 270,130 190,260 245,400 0,400" fill="#1c1917"/>
+            <line x1="65" y1="215" x2="215" y2="135" stroke="#fdba74" stroke-width="3" stroke-dasharray="14 8"/>
+            <circle cx="245" cy="78" r="14" fill="#fef08a"/>
+            <text x="295" y="258" text-anchor="middle" fill="#ffffff" font-family="Impact, sans-serif" font-size="54" letter-spacing="2">KoЯn</text>
+            <text x="295" y="286" text-anchor="middle" fill="#fde047" font-family="Inter, sans-serif" font-weight="800" font-size="13" letter-spacing="2">FOLLOW THE LEADER</text>
+          </svg>`,
+        'issues': `
+          <svg viewBox="0 0 400 400" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="issBg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#b91c1c"/>
+                <stop offset="55%" stop-color="#d97706"/>
+                <stop offset="100%" stop-color="#7c2d12"/>
+              </linearGradient>
+            </defs>
+            <rect width="400" height="400" fill="url(#issBg)"/>
+            <!-- Boneco de pano estilizado -->
+            <ellipse cx="275" cy="145" rx="75" ry="90" fill="#e7d3a7" stroke="#574126" stroke-width="5" transform="rotate(-18 275 145)"/>
+            <circle cx="290" cy="120" r="14" fill="#2563eb" stroke="#1e3a8a" stroke-width="3"/>
+            <path d="M185,235 Q280,195 365,245 L350,390 L165,370 Z" fill="#d8c08d" stroke="#574126" stroke-width="5"/>
+            <text x="42" y="108" fill="#18181b" font-family="Impact, sans-serif" font-size="56" letter-spacing="2">KoЯn</text>
+            <text x="64" y="142" fill="#18181b" font-family="Georgia, serif" font-size="26" letter-spacing="3">iSSUES</text>
+          </svg>`,
+        'slipknot-1999': `
+          <svg viewBox="0 0 400 400" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="400" fill="#09090b"/>
+            <g stroke="#7f1d1d" stroke-width="2" opacity="0.55">
+              <line x1="133" y1="0" x2="133" y2="400"/>
+              <line x1="266" y1="0" x2="266" y2="400"/>
+              <line x1="0" y1="133" x2="400" y2="133"/>
+              <line x1="0" y1="266" x2="400" y2="266"/>
+            </g>
+            <!-- Máscara abstrata vermelha/preta -->
+            <ellipse cx="200" cy="205" rx="88" ry="108" fill="#991b1b" opacity="0.85"/>
+            <ellipse cx="200" cy="205" rx="74" ry="94" fill="#18181b"/>
+            <polygon points="158,185 186,195 162,210" fill="#e63946"/>
+            <polygon points="242,185 214,195 238,210" fill="#e63946"/>
+            <path d="M164,250 L176,242 L188,254 L200,242 L212,254 L224,242 L236,250" fill="none" stroke="#e4e4e7" stroke-width="4"/>
+            <text x="200" y="72" text-anchor="middle" fill="#f4f4f5" font-family="Impact, sans-serif" font-size="52" letter-spacing="3">SLIPKNOT</text>
+            <text x="200" y="368" text-anchor="middle" fill="#e63946" font-family="Inter, sans-serif" font-weight="800" font-size="13" letter-spacing="4">1999 • SELF-TITLED</text>
+          </svg>`,
+        'hybrid-theory': `
+          <svg viewBox="0 0 400 400" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="400" fill="#d6d1c4"/>
+            <rect x="0" y="0" width="400" height="400" fill="#000000" opacity="0.06"/>
+            <!-- Asas de libélula + soldado stencil -->
+            <path d="M200,210 L95,125 L118,195 Z" fill="#ffffff" opacity="0.65"/>
+            <path d="M200,210 L305,125 L282,195 Z" fill="#ffffff" opacity="0.65"/>
+            <line x1="230" y1="35" x2="150" y2="385" stroke="#7f1d1d" stroke-width="6"/>
+            <path d="M175,165 C185,145 215,145 222,170 L240,235 L218,345 L178,345 L162,240 Z" fill="#991b1b"/>
+            <text x="200" y="96" text-anchor="middle" fill="#18181b" font-family="Impact, sans-serif" font-size="48" letter-spacing="3">LINKIN PARK</text>
+            <rect x="210" y="325" width="175" height="32" fill="#18181b"/>
+            <text x="297" y="346" text-anchor="middle" fill="#f4f4f5" font-family="Inter, sans-serif" font-weight="800" font-size="13" letter-spacing="2">[HYBRID THEORY]</text>
+          </svg>`,
+        'meteora': `
+          <svg viewBox="0 0 400 400" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="400" fill="#09090b"/>
+            <rect x="0" y="45" width="400" height="190" fill="#8b8572"/>
+            <!-- Silhueta artista de spray -->
+            <path d="M195,195 C200,135 235,105 275,115 L300,155 L278,195 Z" fill="#111116"/>
+            <circle cx="282" cy="112" r="20" fill="#111116"/>
+            <line x1="0" y1="235" x2="400" y2="235" stroke="#e4e4e7" stroke-width="2"/>
+            <text x="22" y="274" fill="#ffffff" font-family="Impact, sans-serif" font-size="30" letter-spacing="1">[LINKIN PARK]</text>
+            <text x="218" y="274" fill="#a8a29e" font-family="Inter, sans-serif" font-weight="300" font-size="28" letter-spacing="3">METEORA</text>
+          </svg>`,
+        'minutes-to-midnight': `
+          <svg viewBox="0 0 400 400" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="400" fill="#e8e8e6"/>
+            <text x="200" y="64" text-anchor="middle" fill="#52525b" font-family="Inter, sans-serif" font-weight="500" font-size="12" letter-spacing="4">MINUTES TO MIDNIGHT</text>
+            <text x="200" y="120" text-anchor="middle" fill="#111116" font-family="Impact, sans-serif" font-size="56" letter-spacing="2">LINKIN</text>
+            <text x="200" y="168" text-anchor="middle" fill="#111116" font-family="Impact, sans-serif" font-size="56" letter-spacing="2">PARK</text>
+            <!-- Silhuetas P&B na linha do horizonte -->
+            <rect x="0" y="340" width="400" height="60" fill="#a1a1aa" opacity="0.45"/>
+            <rect x="0" y="378" width="400" height="22" fill="#18181b"/>
+            <g fill="#111116">
+              <rect x="42" y="285" width="22" height="95" rx="8"/>
+              <rect x="102" y="280" width="26" height="100" rx="8"/>
+              <rect x="182" y="290" width="24" height="90" rx="8"/>
+              <rect x="262" y="276" width="22" height="104" rx="8"/>
+              <rect x="308" y="286" width="22" height="94" rx="8"/>
+              <rect x="352" y="282" width="22" height="98" rx="8"/>
+            </g>
+          </svg>`,
+        'from-zero': `
+          <svg viewBox="0 0 400 400" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="fzBg" cx="50%" cy="50%" r="65%">
+                <stop offset="0%" stop-color="#f472b6"/>
+                <stop offset="45%" stop-color="#a21caf"/>
+                <stop offset="100%" stop-color="#1e1b4b"/>
+              </radialGradient>
+            </defs>
+            <rect width="400" height="400" fill="url(#fzBg)"/>
+            <!-- Vórtice líquido rosa/roxo -->
+            <circle cx="200" cy="200" r="145" fill="none" stroke="#f9a8d4" stroke-width="18" opacity="0.35"/>
+            <circle cx="200" cy="200" r="95" fill="none" stroke="#f472b6" stroke-width="24" opacity="0.5"/>
+            <circle cx="200" cy="200" r="46" fill="#09090b" opacity="0.65"/>
+            <text x="200" y="194" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="800" font-size="22" letter-spacing="8">LINKIN PARK</text>
+            <text x="200" y="226" text-anchor="middle" fill="#fbcfe8" font-family="Inter, sans-serif" font-weight="300" font-size="16" letter-spacing="10">FROM ZERO</text>
+          </svg>`,
+        'chaos-ad': `
+          <svg viewBox="0 0 400 400" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="cadBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1e3a8a"/>
+                <stop offset="60%" stop-color="#334155"/>
+                <stop offset="100%" stop-color="#92400e"/>
+              </linearGradient>
+            </defs>
+            <rect width="400" height="400" fill="url(#cadBg)"/>
+            <!-- Estrutura mecânica azul/laranja -->
+            <rect x="65" y="30" width="270" height="340" fill="none" stroke="#f4a261" stroke-width="4" opacity="0.6"/>
+            <rect x="165" y="85" width="70" height="170" rx="35" fill="#e5d08f" stroke="#1e293b" stroke-width="5"/>
+            <rect x="95" y="295" width="210" height="75" fill="#b45309" opacity="0.85"/>
+            <text x="28" y="64" fill="#fde68a" font-family="Georgia, serif" font-weight="700" font-size="38" letter-spacing="2">SEPULTURA</text>
+            <text x="372" y="365" text-anchor="end" fill="#fef08a" font-family="Georgia, serif" font-weight="700" font-size="28" letter-spacing="2">CHAOS A.D.</text>
+          </svg>`,
+        'roots': `
+          <svg viewBox="0 0 400 400" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="400" fill="#09090b"/>
+            <!-- Raízes vermelhas tribais -->
+            <g stroke="#dc2626" stroke-width="7" fill="none" stroke-linecap="round">
+              <path d="M200,200 C140,180 80,140 30,80"/>
+              <path d="M200,200 C260,180 320,140 370,80"/>
+              <path d="M200,200 C130,240 70,300 25,375"/>
+              <path d="M200,200 C270,240 330,300 375,375"/>
+              <path d="M120,150 L95,220 M280,150 L305,220"/>
+            </g>
+            <ellipse cx="200" cy="215" rx="76" ry="96" fill="#d4a373" stroke="#7f1d1d" stroke-width="5"/>
+            <path d="M148,235 L252,235 M160,260 L240,260" stroke="#7f1d1d" stroke-width="5"/>
+            <text x="24" y="54" fill="#f4f4f5" font-family="Georgia, serif" font-weight="700" font-size="34" letter-spacing="2">SEPULTURA</text>
+            <text x="376" y="54" text-anchor="end" fill="#e63946" font-family="Georgia, serif" font-weight="700" font-size="34" letter-spacing="2">ROOTS</text>
+          </svg>`,
+      };
+      return svgs[key] || svgs['diamond-eyes'];
+    }
+
+    // =========================================================================
+    // ESTADO DA APLICAÇÃO
+    // =========================================================================
+    let state = {
+      search: '',
+      artist: 'Todas',
+      format: 'Todos',
+      onlyNew: false,
+      sort: 'featured',
+      cart: [],
+      promoApplied: false,
+    };
+
+    const SHIPPING_COST = 4.90;
+    const FREE_SHIPPING_THRESHOLD = 50.0;
+
+    // Formatação monetária PT-PT
+    function formatPrice(value) {
+      return value.toFixed(2).replace('.', ',') + ' €';
+    }
+
+    // Notificação Toast
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMessage').textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-4');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 3200);
+    }
+
+    // Normalização de nomes de ficheiro (case-insensitive e tolerante a espaços)
+    function normalizeFileName(name) {
+      return name.trim().toLowerCase().replace(/\s+/g, ' ');
+    }
+
+    // =========================================================================
+    // IMPORTAÇÃO AUTOMÁTICA DE CAPAS LOCAIS (.jpg)
+    // =========================================================================
+    document.getElementById('coverImporter').addEventListener('change', (e) => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+
+      let matched = 0;
+      files.forEach((file) => {
+        const incoming = normalizeFileName(file.name);
+        const found = vinyls.find((v) => normalizeFileName(v.fileName) === incoming);
+        if (found) {
+          if (found.customImageUrl) URL.revokeObjectURL(found.customImageUrl);
+          found.customImageUrl = URL.createObjectURL(file);
+          matched++;
+        }
+      });
+
+      if (matched > 0) {
+        renderCatalog();
+        renderCart();
+        showToast(`${matched} de ${vinyls.length} capa(s) associada(s) automaticamente!`);
+      } else {
+        showToast('Nenhuma imagem correspondeu aos nomes dos 17 ficheiros .jpg.');
+      }
+      e.target.value = '';
+    });
+
+    // =========================================================================
+    // FILTRAGEM, ORDENAÇÃO E RENDERIZAÇÃO DO CATÁLOGO
+    // =========================================================================
+    function getFilteredVinyls() {
+      const q = state.search.trim().toLowerCase();
+      let list = vinyls.filter((v) => {
+        const matchesArtist = state.artist === 'Todas' || v.artist === state.artist;
+        const matchesNew = !state.onlyNew || v.isNew;
+        const matchesFormat =
+          state.format === 'Todos' ||
+          (state.format === 'Colorido' ? v.isColored : v.formatType === state.format);
+        const matchesSearch =
+          !q ||
+          v.artist.toLowerCase().includes(q) ||
+          v.title.toLowerCase().includes(q) ||
+          v.edition.toLowerCase().includes(q) ||
+          v.tracks.some((t) => t.toLowerCase().includes(q));
+        return matchesArtist && matchesNew && matchesFormat && matchesSearch;
+      });
+
+      if (state.sort === 'price-asc') list.sort((a, b) => a.price - b.price);
+      else if (state.sort === 'price-desc') list.sort((a, b) => b.price - a.price);
+      else if (state.sort === 'year-asc') list.sort((a, b) => a.year - b.year);
+      else if (state.sort === 'year-desc') list.sort((a, b) => b.year - a.year);
+
+      return list;
+    }
+
+    function renderCoverMarkup(vinyl) {
+      const imgSrc = vinyl.customImageUrl || vinyl.fileName;
+      return `
+        <div class="w-full h-full relative">
+          <div class="w-full h-full">${getFallbackSVG(vinyl.svgKey)}</div>
+          <img
+            src="${imgSrc}"
+            alt="${vinyl.artist} — ${vinyl.title}"
+            class="absolute inset-0 w-full h-full object-cover z-10"
+            onerror="this.style.display='none'"
+          />
+        </div>
+      `;
+    }
+
+    function renderCatalog() {
+      const grid = document.getElementById('catalogGrid');
+      const empty = document.getElementById('emptyState');
+      const countEl = document.getElementById('resultsCount');
+      const filtered = getFilteredVinyls();
+
+      countEl.textContent = `A mostrar ${filtered.length} de ${vinyls.length} vinis`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.innerHTML = filtered
+        .map(
+          (v) => `
+        <article class="album-card group bg-card hover:bg-cardHover border border-zinc-800/90 hover:border-zinc-700 rounded-2xl p-4 sm:p-5 flex flex-col justify-between transition-all duration-300 shadow-lg shadow-black/50">
+          <div>
+            <!-- Palco da Capa + Disco de Vinil Colorido Animado -->
+            <div onclick="openDetailModal(${v.id})" class="vinyl-stage cursor-pointer mb-4 select-none">
+              <div class="vinyl-sleeve">
+                ${renderCoverMarkup(v)}
+                <div class="absolute top-2.5 left-2.5 z-30 flex flex-col gap-1.5">
+                  <span class="px-2 py-0.5 rounded bg-obsidian/85 backdrop-blur-sm border border-zinc-700/80 text-[10px] font-bold uppercase tracking-wider text-vinylGold w-fit">
+                    ${v.formatType}
+                  </span>
+                  ${
+                    v.isNew
+                      ? `<span class="px-2 py-0.5 rounded bg-vinylRed text-white text-[10px] font-extrabold uppercase tracking-wider shadow-md w-fit">NOVIDADE</span>`
+                      : ''
+                  }
+                </div>
+              </div>
+              <div class="vinyl-disc-wrapper">
+                <div class="vinyl-disc" style="background: ${v.discBg}">
+                  <div class="vinyl-label" style="background-color: ${v.labelColor}">
+                    <div class="vinyl-spindle"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Informação do Álbum -->
+            <div class="space-y-1">
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <span class="font-bold uppercase tracking-wider text-vinylGold">${v.artist}</span>
+                <span class="text-zinc-500 font-medium">${v.year}</span>
+              </div>
+              <h3 onclick="openDetailModal(${v.id})" class="font-bold text-base text-white group-hover:text-vinylGold transition-colors cursor-pointer line-clamp-2 min-h-[2.75rem]">
+                ${v.title}
+              </h3>
+              <p class="text-xs text-zinc-400 truncate">${v.formatLabel} • ${v.edition}</p>
+            </div>
+          </div>
+
+          <!-- Preço e Ações -->
+          <div class="pt-4 mt-4 border-t border-zinc-800/80 space-y-3">
+            <div class="flex items-baseline justify-between">
+              <span class="text-xl font-extrabold text-white">${formatPrice(v.price)}</span>
+              <span class="text-[10px] text-zinc-500">Ref. PT: ${v.ptRef}</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="openDetailModal(${v.id})" class="py-2 px-3 rounded-lg bg-zinc-800/90 hover:bg-zinc-700 text-zinc-200 text-xs font-semibold transition-colors">
+                Ver Detalhes
+              </button>
+              <button onclick="addToCart(${v.id})" class="py-2 px-3 rounded-lg bg-vinylRed hover:bg-red-500 text-white text-xs font-bold transition-colors flex items-center justify-center gap-1.5">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4" />
+                </svg>
+                Carrinho
+              </button>
+            </div>
+          </div>
+        </article>
+      `
+        )
+        .join('');
+    }
+
+    // =========================================================================
+    // MODAL DE DETALHES DO VINIL
+    // =========================================================================
+    function openDetailModal(id) {
+      const v = vinyls.find((item) => item.id === id);
+      if (!v) return;
+
+      const content = document.getElementById('detailModalContent');
+      content.innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 items-center">
+          <!-- Capa + Vinil em Destaque -->
+          <div class="album-card">
+            <div class="vinyl-stage">
+              <div class="vinyl-sleeve">${renderCoverMarkup(v)}</div>
+              <div class="vinyl-disc-wrapper" style="transform: translateY(-50%) translateX(22%);">
+                <div class="vinyl-disc" style="background: ${v.discBg}; animation: spinVinyl 6s linear infinite;">
+                  <div class="vinyl-label" style="background-color: ${v.labelColor}">
+                    <div class="vinyl-spindle"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Especificações e Faixas -->
+          <div class="space-y-4">
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <span class="text-xs font-bold uppercase tracking-widest text-vinylGold">${v.artist} • ${v.year}</span>
+                ${v.isNew ? '<span class="px-2 py-0.5 rounded bg-vinylRed text-white text-[10px] font-extrabold uppercase">NOVIDADE</span>' : ''}
+              </div>
+              <h2 class="font-display text-3xl sm:text-4xl text-white tracking-wide leading-tight">${v.title}</h2>
+            </div>
+
+            <div class="flex items-baseline gap-3">
+              <span class="text-3xl font-extrabold text-white">${formatPrice(v.price)}</span>
+              <span class="text-xs px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 font-semibold">Em Stock</span>
+            </div>
+
+            <!-- Especificações Técnicas -->
+            <div class="grid grid-cols-2 gap-2.5 text-xs bg-obsidian p-3.5 rounded-xl border border-zinc-800">
+              <div>
+                <span class="text-zinc-500 block">Formato</span>
+                <span class="text-zinc-200 font-semibold">${v.formatLabel}</span>
+              </div>
+              <div>
+                <span class="text-zinc-500 block">Cor / Prensagem</span>
+                <span class="text-zinc-200 font-semibold">${v.edition}</span>
+              </div>
+              <div>
+                <span class="text-zinc-500 block">Velocidade</span>
+                <span class="text-zinc-200 font-semibold">33⅓ RPM</span>
+              </div>
+              <div>
+                <span class="text-zinc-500 block">Ano Original</span>
+                <span class="text-zinc-200 font-semibold">${v.year}</span>
+              </div>
+            </div>
+
+            <!-- Faixas em Destaque -->
+            <div>
+              <h4 class="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-2">Faixas em Destaque</h4>
+              <ul class="space-y-1.5">
+                ${v.tracks
+                  .map(
+                    (track, idx) => `
+                  <li class="flex items-center gap-2.5 text-sm text-zinc-200 bg-zinc-900/70 px-3 py-1.5 rounded-lg border border-zinc-800/70">
+                    <span class="text-xs font-mono text-vinylGold">0${idx + 1}</span>
+                    <span>${track}</span>
+                  </li>
+                `
+                  )
+                  .join('')}
+              </ul>
+            </div>
+
+            <!-- Comparação Mercado PT -->
+            <div class="p-3 rounded-xl bg-vinylGold/10 border border-vinylGold/25 text-xs text-zinc-200">
+              <strong class="text-vinylGold">Preço de referência estimado no mercado PT (FNAC / Worten):</strong> ${v.ptRef}
+              <span class="block text-[11px] text-zinc-400 mt-0.5">Estimativa indicativa para edições equivalentes no retalho português.</span>
+            </div>
+
+            <button onclick="addToCart(${v.id}); closeDetailModal();" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-vinylRed to-vinylGold hover:brightness-110 text-white font-bold text-sm tracking-wide shadow-lg shadow-vinylRed/25 transition-all">
+              Adicionar ao Carrinho — ${formatPrice(v.price)}
+            </button>
+          </div>
+        </div>
+      `;
+
+      const modal = document.getElementById('detailModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeDetailModal() {
+      const modal = document.getElementById('detailModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // =========================================================================
+    // CARRINHO DE COMPRAS LATERAL (DRAWER)
+    // =========================================================================
+    function addToCart(id) {
+      const existing = state.cart.find((item) => item.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({ id, qty: 1 });
+      }
+      renderCart();
+      const vinyl = vinyls.find((v) => v.id === id);
+      showToast(`"${vinyl.title}" adicionado ao carrinho.`);
+    }
+
+    function updateQty(id, delta) {
+      const item = state.cart.find((i) => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        state.cart = state.cart.filter((i) => i.id !== id);
+      }
+      renderCart();
+    }
+
+    function removeFromCart(id) {
+      state.cart = state.cart.filter((i) => i.id !== id);
+      renderCart();
+    }
+
+    function getCartTotals() {
+      const subtotal = state.cart.reduce((sum, item) => {
+        const v = vinyls.find((x) => x.id === item.id);
+        return sum + (v ? v.price * item.qty : 0);
+      }, 0);
+      const discount = state.promoApplied ? subtotal * 0.1 : 0;
+      const afterDiscount = Math.max(0, subtotal - discount);
+      const shipping = afterDiscount === 0 || afterDiscount >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_COST;
+      const total = afterDiscount + shipping;
+      return { subtotal, discount, afterDiscount, shipping, total };
+    }
+
+    function applyPromoCode() {
+      const input = document.getElementById('promoInput');
+      const feedback = document.getElementById('promoFeedback');
+      const code = input.value.trim().toUpperCase();
+
+      feedback.classList.remove('hidden', 'text-emerald-400', 'text-vinylRed');
+
+      if (code === 'VINIL10') {
+        state.promoApplied = true;
+        feedback.textContent = 'Código VINIL10 aplicado! 10% de desconto ativo.';
+        feedback.classList.add('text-emerald-400');
+        renderCart();
+      } else {
+        state.promoApplied = false;
+        feedback.textContent = 'Código inválido. Experimenta "VINIL10".';
+        feedback.classList.add('text-vinylRed');
+        renderCart();
+      }
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cartItemsContainer');
+      const badge = document.getElementById('cartBadge');
+      const drawerCount = document.getElementById('drawerCount');
+      const checkoutBtn = document.getElementById('checkoutBtn');
+
+      const totalQty = state.cart.reduce((sum, i) => sum + i.qty, 0);
+      badge.textContent = totalQty;
+      drawerCount.textContent = `${totalQty} ${totalQty === 1 ? 'item' : 'itens'}`;
+
+      const { subtotal, discount, afterDiscount, shipping, total } = getCartTotals();
+
+      // Barra de portes grátis
+      const progressText = document.getElementById('shippingProgressText');
+      const progressBar = document.getElementById('shippingProgressBar');
+      const pct = Math.min(100, (afterDiscount / FREE_SHIPPING_THRESHOLD) * 100);
+      progressBar.style.width = `${pct}%`;
+
+      if (afterDiscount >= FREE_SHIPPING_THRESHOLD) {
+        progressText.innerHTML = `<span class="text-emerald-400 font-bold">Parabéns!</span> Tens <span class="text-white font-semibold">Portes Grátis CTT Expresso</span>.`;
+      } else {
+        const missing = FREE_SHIPPING_THRESHOLD - afterDiscount;
+        progressText.innerHTML = `Faltam <span class="text-vinylGold font-bold">${formatPrice(missing)}</span> para <span class="text-white">Portes Grátis</span>.`;
+      }
+
+      if (state.cart.length === 0) {
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12">
+            <div class="w-14 h-14 rounded-full bg-zinc-800/80 flex items-center justify-center text-zinc-500 mb-3">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+              </svg>
+            </div>
+            <p class="text-sm font-semibold text-zinc-300">O teu carrinho está vazio</p>
+            <p class="text-xs text-zinc-500 mt-1">Explora o catálogo e adiciona os teus vinis favoritos.</p>
+          </div>
+        `;
+        checkoutBtn.disabled = true;
+        checkoutBtn.classList.add('opacity-50', 'cursor-not-allowed');
+      } else {
+        checkoutBtn.disabled = false;
+        checkoutBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+
+        container.innerHTML = state.cart
+          .map((item) => {
+            const v = vinyls.find((x) => x.id === item.id);
+            return `
+            <div class="flex gap-3.5 p-3 rounded-xl bg-card border border-zinc-800/90">
+              <div class="w-16 h-16 rounded-lg overflow-hidden shrink-0 border border-zinc-700/60">
+                ${renderCoverMarkup(v)}
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex justify-between items-start gap-2">
+                  <div class="min-w-0">
+                    <p class="text-[10px] font-bold uppercase tracking-wider text-vinylGold">${v.artist}</p>
+                    <h4 class="text-xs font-bold text-white truncate">${v.title}</h4>
+                    <p class="text-[11px] text-zinc-400">${v.formatType} • ${formatPrice(v.price)}</p>
+                  </div>
+                  <button onclick="removeFromCart(${v.id})" class="text-zinc-500 hover:text-vinylRed transition-colors p-1" aria-label="Remover">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                    </svg>
+                  </button>
+                </div>
+                <div class="flex items-center justify-between mt-2.5">
+                  <div class="inline-flex items-center rounded-lg bg-obsidian border border-zinc-800">
+                    <button onclick="updateQty(${v.id}, -1)" class="w-7 h-7 text-zinc-300 hover:text-white font-bold text-sm">−</button>
+                    <span class="w-7 text-center text-xs font-bold text-white">${item.qty}</span>
+                    <button onclick="updateQty(${v.id}, 1)" class="w-7 h-7 text-zinc-300 hover:text-white font-bold text-sm">+</button>
+                  </div>
+                  <span class="text-sm font-bold text-white">${formatPrice(v.price * item.qty)}</span>
+                </div>
+              </div>
+            </div>
+          `;
+          })
+          .join('');
+      }
+
+      document.getElementById('cartSubtotal').textContent = formatPrice(subtotal);
+      const discountRow = document.getElementById('discountRow');
+      if (state.promoApplied && discount > 0) {
+        discountRow.classList.remove('hidden');
+        discountRow.classList.add('flex');
+        document.getElementById('cartDiscount').textContent = '-' + formatPrice(discount);
+      } else {
+        discountRow.classList.add('hidden');
+        discountRow.classList.remove('flex');
+      }
+
+      document.getElementById('cartShipping').innerHTML =
+        shipping === 0 && subtotal > 0
+          ? '<span class="text-emerald-400 font-semibold">Grátis</span>'
+          : formatPrice(subtotal === 0 ? 0 : shipping);
+      document.getElementById('cartTotal').textContent = formatPrice(total);
+    }
+
+    function openCart() {
+      const overlay = document.getElementById('cartOverlay');
+      const drawer = document.getElementById('cartDrawer');
+      overlay.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        drawer.classList.remove('translate-x-full');
+      });
+    }
+
+    function closeCart() {
+      const overlay = document.getElementById('cartOverlay');
+      const drawer = document.getElementById('cartDrawer');
+      drawer.classList.add('translate-x-full');
+      setTimeout(() => overlay.classList.add('hidden'), 320);
+    }
+
+    // =========================================================================
+    // CHECKOUT SIMULADO (MB WAY / MULTIBANCO / CARTÃO)
+    // =========================================================================
+    function openCheckoutModal() {
+      if (state.cart.length === 0) return;
+      closeCart();
+      const { total } = getCartTotals();
+      document.getElementById('checkoutTotalDisplay').textContent = formatPrice(total);
+      document.getElementById('checkoutFormView').classList.remove('hidden');
+      document.getElementById('checkoutSuccessView').classList.add('hidden');
+      const modal = document.getElementById('checkoutModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCheckoutModal() {
+      const modal = document.getElementById('checkoutModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function togglePaymentFields() {
+      const method = document.querySelector('input[name="paymentMethod"]:checked').value;
+      const mbwayField = document.getElementById('mbwayField');
+      if (method === 'MB WAY') mbwayField.classList.remove('hidden');
+      else mbwayField.classList.add('hidden');
+    }
+
+    document.getElementById('checkoutForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const method = document.querySelector('input[name="paymentMethod"]:checked').value;
+      const { total } = getCartTotals();
+      const orderNum = 'NGV-' + Math.floor(100000 + Math.random() * 900000);
+
+      document.getElementById('orderConfirmDetails').textContent = `Encomenda ${orderNum} registada com sucesso (${formatPrice(total)}).`;
+      const simBox = document.getElementById('paymentSimulationBox');
+
+      if (method === 'Multibanco') {
+        simBox.innerHTML = `
+          <div class="font-bold text-vinylGold mb-1">Dados de Referência Multibanco (Simulação)</div>
+          <div class="flex justify-between"><span>Entidade:</span><span class="font-mono text-white">21840</span></div>
+          <div class="flex justify-between"><span>Referência:</span><span class="font-mono text-white">482 910 335</span></div>
+          <div class="flex justify-between"><span>Montante:</span><span class="font-mono text-white">${formatPrice(total)}</span></div>
+        `;
+      } else if (method === 'MB WAY') {
+        simBox.innerHTML = `
+          <div class="font-bold text-vinylGold mb-1">Notificação MB WAY Enviada</div>
+          <p class="text-zinc-400">Aceita o pedido de pagamento de <strong class="text-white">${formatPrice(total)}</strong> na tua aplicação MB WAY nos próximos 4 minutos.</p>
+        `;
+      } else {
+        simBox.innerHTML = `
+          <div class="font-bold text-vinylGold mb-1">Pagamento por Cartão Aprovado</div>
+          <p class="text-zinc-400">A tua encomenda será expedida via <strong class="text-white">CTT Expresso</strong> no próximo dia útil.</p>
+        `;
+      }
+
+      state.cart = [];
+      state.promoApplied = false;
+      document.getElementById('promoInput').value = '';
+      document.getElementById('promoFeedback').classList.add('hidden');
+      renderCart();
+
+      document.getElementById('checkoutFormView').classList.add('hidden');
+      document.getElementById('checkoutSuccessView').classList.remove('hidden');
+    });
+
+    // =========================================================================
+    // EVENTOS DE FILTROS E INTERAÇÃO
+    // =========================================================================
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      state.search = e.target.value;
+      renderCatalog();
+    });
+
+    document.getElementById('sortSelect').addEventListener('change', (e) => {
+      state.sort = e.target.value;
+      renderCatalog();
+    });
+
+    function toggleOnlyNew() {
+      state.onlyNew = !state.onlyNew;
+      const btn = document.getElementById('onlyNewBtn');
+      if (state.onlyNew) {
+        btn.className = 'px-3.5 py-2 rounded-lg text-xs font-bold border transition-all bg-vinylRed text-white border-vinylRed flex items-center gap-1.5';
+      } else {
+        btn.className = 'px-3.5 py-2 rounded-lg text-xs font-bold border transition-all bg-card text-vinylGold border-zinc-800 hover:border-vinylRed flex items-center gap-1.5';
+      }
+      renderCatalog();
+    }
+
+    document.querySelectorAll('.artist-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.artist = btn.dataset.artist;
+        document.querySelectorAll('.artist-btn').forEach((b) => {
+          b.className = 'artist-btn px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all bg-card text-zinc-300 border-zinc-800 hover:border-vinylGold/60';
+        });
+        btn.className = 'artist-btn px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all bg-white text-obsidian border-white';
+        renderCatalog();
+      });
+    });
+
+    document.querySelectorAll('.format-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.format = btn.dataset.format;
+        document.querySelectorAll('.format-btn').forEach((b) => {
+          b.className = 'format-btn px-2.5 sm:px-3 py-1.5 rounded-md text-xs font-semibold transition-all text-zinc-400 hover:text-white';
+        });
+        btn.className = 'format-btn px-2.5 sm:px-3 py-1.5 rounded-md text-xs font-semibold transition-all bg-vinylRed text-white';
+        renderCatalog();
+      });
+    });
+
+    function resetFilters() {
+      state.search = '';
+      state.artist = 'Todas';
+      state.format = 'Todos';
+      state.onlyNew = false;
+      state.sort = 'featured';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('sortSelect').value = 'featured';
+      const newBtn = document.getElementById('onlyNewBtn');
+      newBtn.className = 'px-3.5 py-2 rounded-lg text-xs font-bold border transition-all bg-card text-vinylGold border-zinc-800 hover:border-vinylRed flex items-center gap-1.5';
+      document.querySelector('.artist-btn[data-artist="Todas"]').click();
+      document.querySelector('.format-btn[data-format="Todos"]').click();
+    }
+
+    document.getElementById('openCartBtn').addEventListener('click', openCart);
+    document.getElementById('closeCartBtn').addEventListener('click', closeCart);
+    document.getElementById('cartOverlay').addEventListener('click', (e) => {
+      if (e.target.id === 'cartOverlay') closeCart();
+    });
+    document.getElementById('detailModal').addEventListener('click', (e) => {
+      if (e.target.id === 'detailModal') closeDetailModal();
+    });
+    document.getElementById('checkoutModal').addEventListener('click', (e) => {
+      if (e.target.id === 'checkoutModal') closeCheckoutModal();
+    });
+
+    // Inicialização
+    renderCatalog();
+    renderCart();
+  </script>
+</body>
+</html>
+  contents: read
+  pages: write
+  id-token: write
+
+# Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
+# However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  # Single deploy job since we're just deploying
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          # Upload entire repository
+          path: '.'
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
